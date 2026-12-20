@@ -22,6 +22,7 @@ import java.io.IOException
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+    private lateinit var updater: AppUpdater
     private lateinit var player: ExoPlayer
     private val client = OkHttpClient()
 
@@ -32,6 +33,8 @@ class MainActivity : AppCompatActivity() {
 
         player = ExoPlayer.Builder(this).build()
         binding.playerView.player = player
+        updater = AppUpdater(this, binding.btnUpdates)
+        updater.check()
 
         binding.btnFetch.setOnClickListener {
             val url = binding.etUrl.text.toString().trim()
@@ -136,7 +139,13 @@ class MainActivity : AppCompatActivity() {
         Toast.makeText(this, "جاري التشغيل: $mediaUrl", Toast.LENGTH_LONG).show()
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (::updater.isInitialized) updater.resume()
+    }
+
     override fun onDestroy() {
+        if (::updater.isInitialized) updater.close()
         player.release()
         super.onDestroy()
     }

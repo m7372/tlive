@@ -56,6 +56,12 @@
                 android:backgroundTint="@color/colorPrimary"
                 android:textColor="@android:color/white" />
 
+            <Button
+                android:id="@+id/btn_updates"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="فحص تحديثات التطبيق" />
+
             <ProgressBar
                 android:id="@+id/progress"
                 android:layout_width="wrap_content"

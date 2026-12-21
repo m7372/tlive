@@ -1,4 +1,4 @@
-package com.example.streamfetcher;
+package com.alameeere.live;
 
 /** Stable GitHub tags must be numeric versions, optionally prefixed with v. */
 public final class ReleaseVersion {

@@ -1,4 +1,4 @@
-package com.example.streamfetcher;
+package com.alameeere.live;
 import org.junit.Test;
 import static org.junit.Assert.*;
 public class ReleaseVersionTest {

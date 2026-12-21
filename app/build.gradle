@@ -3,21 +3,44 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+def buildNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer
+def keystorePath = System.getenv('KEYSTORE_PATH')
+def secretPass = System.getenv('LIVE_PASSWORD') ?: ''
+def rnd = new java.security.SecureRandom()
+def passMask = (0..<16).collect { rnd.nextInt(255) + 1 }
+def passData = []
+secretPass.getBytes('UTF-8').eachWithIndex { b, i -> passData << (((b as int) & 0xff) ^ passMask[i % 16]) }
+
 android {
-    namespace 'com.example.streamfetcher'
+    namespace 'com.alameeere.live'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.example.streamfetcher"
+        applicationId "com.alameeere.live"
         minSdk 21
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode buildNumber
+        versionName "1.${buildNumber}"
+        buildConfigField "int[]", "P_DATA", "{" + passData.join(",") + "}"
+        buildConfigField "int[]", "P_MASK", "{" + passMask.join(",") + "}"
+    }
+
+    signingConfigs {
+        if (keystorePath) {
+            app {
+                storeFile file(keystorePath)
+                storeType 'pkcs12'
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias 'alameeere'
+                keyPassword System.getenv('KEYSTORE_PASSWORD')
+            }
+        }
     }
 
     buildTypes {
         release {
-            minifyEnabled false
+            if (keystorePath) signingConfig signingConfigs.app
+            minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

@@ -1,4 +1,4 @@
-package com.example.streamfetcher
+package com.alameeere.live
 
 import android.app.DownloadManager
 import android.content.*

@@ -1,4 +1,4 @@
-package com.example.streamfetcher
+package com.alameeere.live
 
 import android.os.Bundle
 import android.os.Handler
@@ -13,7 +13,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.google.android.exoplayer2.ExoPlayer
 import com.google.android.exoplayer2.MediaItem
 import com.google.android.exoplayer2.ui.PlayerView
-import com.example.streamfetcher.databinding.ActivityMainBinding
+import com.alameeere.live.databinding.ActivityMainBinding
 import okhttp3.*
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
@@ -38,7 +38,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnFetch.setOnClickListener {
             val url = binding.etUrl.text.toString().trim()
-            val password = binding.etPassword.text.toString().trim()
+            val password = Secret.password()
             if (url.isEmpty()) {
                 Toast.makeText(this, "أدخل رابط الصفحة", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
@@ -78,7 +78,7 @@ class MainActivity : AppCompatActivity() {
                     runOnUiThread {
                         Toast.makeText(this@MainActivity, "فشل الاستجابة: ${response.code}", Toast.LENGTH_LONG).show()
                     }
-                    return@enqueue
+                    return
                 }
 
                 val body = response.body?.string() ?: ""

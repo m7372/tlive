@@ -5,7 +5,6 @@
     <string name="password_hint">كلمة المرور</string>
     <string name="btn_fetch">جلب الصفحة وتشغيل الوسائط</string>
     <string name="default_url">https://jefytey7556.optikl.ink/</string>
-    <string name="default_password">fallaka2026</string>
     <string name="fetching">جاري جلب الصفحة…</string>
     <string name="success">تم جلب الصفحة بنجاح</string>
     <string name="error">فشل في جلب الصفحة</string>
